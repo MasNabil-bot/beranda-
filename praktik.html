@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktik Jarkom | JARKOM EDU</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #12345a;
+  --dark: #0b2440;
+  --blue: #245b8f;
+  --ink: #172b40;
+  --muted: #64748b;
+  --pale: #eef3f8;
+  --line: #dce5ee;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  line-height: 1.7;
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, calc(100% - 36px));
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.brand strong {
+  display: block;
+  font: 800 16px Manrope;
+  color: var(--navy);
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.links {
+  display: flex;
+  gap: 6px;
+}
+
+.links a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #506174;
+}
+
+.links a:hover,
+.links .active {
+  background: var(--pale);
+  color: var(--navy);
+}
+
+.toggle {
+  display: none;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #f2f6fa, #fff);
+  padding: 55px 0;
+}
+
+.crumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.crumb a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  color: var(--blue);
+}
+
+h1 {
+  font: 800 clamp(32px, 4vw, 48px)/1.2 Manrope;
+  color: var(--dark);
+  margin: 12px 0;
+}
+
+h1 span {
+  color: var(--blue);
+}
+
+.lead {
+  font-size: 14px;
+  color: #596b7d;
+}
+
+.panel {
+  background: var(--navy);
+  color: white;
+  padding: 27px;
+  border-radius: 14px;
+}
+
+.panel small {
+  color: #c6d8e9;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+
+.panel h2 {
+  font: 700 21px Manrope;
+  margin: 10px 0;
+}
+
+.panel p {
+  font-size: 13px;
+  color: #d2dfeb;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.tags span {
+  border: 1px solid #ffffff44;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* SECTION */
+
+section.content {
+  padding: 55px 0;
+}
+
+section.alt {
+  background: #f4f7fa;
+}
+
+.heading {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.heading h2 {
+  font: 800 29px Manrope;
+  color: var(--dark);
+  margin: 8px 0;
+}
+
+.heading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notice {
+  padding: 16px 18px;
+  background: #edf3f8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 22px;
+  font-size: 12px;
+  color: #52677c;
+}
+
+/* ALAT PRAKTIK */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 19px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #12345a12;
+}
+
+.ico {
+  font-size: 26px;
+  color: var(--navy);
+}
+
+.card h3 {
+  font: 700 14px Manrope;
+  color: var(--navy);
+  margin: 10px 0 5px;
+}
+
+.card p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* LANGKAH PRAKTIK */
+
+.practice {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 22px;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+}
+
+.stepbtn {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+  text-align: left;
+  font: 600 12px 'DM Sans';
+  cursor: pointer;
+  color: var(--ink);
+  transition: .2s;
+}
+
+.stepbtn:hover,
+.stepbtn.active {
+  border-color: var(--blue);
+  background: #f1f6fb;
+  color: var(--navy);
+}
+
+.stepbox {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 25px;
+  min-height: 275px;
+}
+
+.stepbox small {
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.stepbox h3 {
+  font: 800 21px Manrope;
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.stepbox p,
+.stepbox li {
+  font-size: 13px;
+  color: #596b7d;
+}
+
+.stepbox ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid #cbd8e5;
+  background: white;
+  color: var(--navy);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* CHECKLIST */
+
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.checks label {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #52677c;
+}
+
+.checks input {
+  accent-color: var(--navy);
+  margin-right: 7px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.progress {
+  height: 8px;
+  background: #e1e8ef;
+  border-radius: 8px;
+  margin-top: 9px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: #287a58;
+  transition: .3s;
+}
+
+/* REFLEKSI */
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #cbd8e5;
+  border-radius: 8px;
+  padding: 12px;
+  font: 13px 'DM Sans';
+  margin: 10px 0;
+  resize: vertical;
+}
+
+.saved {
+  font-size: 11px;
+  color: #287a58;
+  margin-left: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: #d6e1ec;
+  padding: 24px 0;
+  font-size: 12px;
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .hero-grid,
+  .practice {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:620px) {
+  .nav {
+    min-height: 68px;
+  }
+
+  .toggle {
+    display: block;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 19px;
+    color: var(--navy);
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .cards,
+  .checks {
+    grid-template-columns: 1fr;
+  }
+
+  section.content {
+    padding: 40px 0;
+  }
+
+  footer .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo-smkn5-semarang.jpg" alt="Logo SMK Negeri 5 Semarang">
+      <span>
+        <strong>JARKOM EDU</strong>
+        <small>SMK Negeri 5 Semarang</small>
+      </span>
+    </a>
+
+    <button class="toggle" id="toggle">☰</button>
+
+    <nav class="links" id="links">
+      <a href="index.html">Beranda</a>
+      <a href="praktik.html" class="active">Praktik Jarkom</a>
+      <a href="materi.html">Materi Jarkom</a>
+      <a href="evaluasi.html">Evaluasi Jarkom</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+
+    <div class="crumb">
+      <a href="index.html">Beranda</a> / Praktik Jarkom
+    </div>
+
+    <div class="hero-grid">
+
+      <div>
+        <span class="kicker">KEGIATAN PEMBELAJARAN • KELAS X</span>
+
+        <h1>
+          Belajar dengan
+          <span>praktik langsung.</span>
+        </h1>
+
+        <p class="lead">
+          Halaman Praktik Jarkom berisi panduan kegiatan dasar
+          untuk mengenal perangkat jaringan, memahami hubungan
+          antarkomputer, dan membiasakan diri mengikuti prosedur
+          kerja yang aman.
+        </p>
+      </div>
+
+      <div class="panel">
+        <small>PANDUAN PRAKTIK</small>
+
+        <h2>
+          Dari persiapan hingga pemeriksaan hasil
+        </h2>
+
+        <p>
+          Ikuti tahapan kegiatan secara berurutan.
+          Baca petunjuk, siapkan alat, lakukan praktik
+          dengan arahan guru, lalu periksa hasilnya.
+        </p>
+
+        <div class="tags">
+          <span>Persiapan</span>
+          <span>Langkah kerja</span>
+          <span>Checklist</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ALAT PRAKTIK -->
+<section class="content">
+  <div class="container">
+
+    <div class="heading">
+      <span class="kicker">SEBELUM MEMULAI</span>
+      <h2>Kenali alat dan bahan praktik</h2>
+      <p>
+        Contoh perlengkapan yang umum digunakan pada
+        pengenalan jaringan komputer dasar. Ketersediaannya
+        menyesuaikan fasilitas laboratorium sekolah.
+      </p>
+    </div>
+
+    <div class="notice">
+      <b>Keselamatan kerja:</b>
+      Lakukan praktik dengan izin dan arahan guru.
+      Jangan mengubah konfigurasi perangkat sekolah tanpa instruksi.
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="ico">▣</div>
+        <h3>Komputer / Laptop</h3>
+        <p>Mengakses pengaturan jaringan dan menguji koneksi.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">⌁</div>
+        <h3>Kabel UTP</h3>
+        <p>Media penghantar data pada jaringan Ethernet.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">⇄</div>
+        <h3>Switch</h3>
+        <p>Menghubungkan beberapa perangkat dalam jaringan lokal.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">⌘</div>
+        <h3>Router</h3>
+        <p>Menghubungkan jaringan yang berbeda sesuai konfigurasi.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- LANGKAH PRAKTIK -->
+<section class="content alt">
+  <div class="container">
+
+    <div class="heading">
+      <span class="kicker">PANDUAN KEGIATAN</span>
+      <h2>Praktik pengenalan koneksi jaringan lokal</h2>
+      <p>
+        Contoh latihan menghubungkan komputer ke jaringan lokal
+        menggunakan perangkat yang tersedia. Sesuaikan pelaksanaan
+        dengan arahan guru dan fasilitas laboratorium.
+      </p>
+    </div>
+
+    <div class="practice">
+
+      <div class="steps" id="steps">
+
+        <button class="stepbtn active" data-i="0">
+          01 · Persiapan alat dan area kerja
+        </button>
+
+        <button class="stepbtn" data-i="1">
+          02 · Mengenali perangkat dan port
+        </button>
+
+        <button class="stepbtn" data-i="2">
+          03 · Menghubungkan perangkat
+        </button>
+
+        <button class="stepbtn" data-i="3">
+          04 · Memeriksa koneksi
+        </button>
+
+        <button class="stepbtn" data-i="4">
+          05 · Mencatat hasil praktik
+        </button>
+
+      </div>
+
+      <article class="stepbox">
+
+        <small id="count">LANGKAH 01 DARI 05</small>
+
+        <h3 id="title">Persiapan alat dan area kerja</h3>
+
+        <div id="desc">
+          <p>
+            Pastikan meja kerja rapi dan semua alat tersedia.
+            Periksa kondisi kabel dan perangkat sebelum digunakan.
+          </p>
+
+          <ul>
+            <li>Siapkan komputer atau laptop dan kabel jaringan.</li>
+            <li>Pastikan perangkat tidak rusak dan area kerja aman.</li>
+            <li>Ikuti pembagian kelompok serta instruksi guru.</li>
+          </ul>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="prev" disabled>
+            ← Sebelumnya
+          </button>
+
+          <button class="btn primary" id="next">
+            Langkah berikutnya →
+          </button>
+        </div>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="content">
+  <div class="container">
+
+    <div class="heading">
+      <span class="kicker">LEMBAR PEMERIKSAAN</span>
+      <h2>Checklist kegiatan praktik</h2>
+      <p>
+        Centang setiap kegiatan setelah selesai dilakukan.
+        Progres dihitung secara otomatis.
+      </p>
+    </div>
+
+    <div class="checks" id="checks">
+
+      <label>
+        <input type="checkbox">
+        Saya membaca petunjuk dan arahan guru.
+      </label>
+
+      <label>
+        <input type="checkbox">
+        Saya menyiapkan alat dan bahan praktik.
+      </label>
+
+      <label>
+        <input type="checkbox">
+        Saya mengenali fungsi perangkat jaringan.
+      </label>
+
+      <label>
+        <input type="checkbox">
+        Saya memeriksa kondisi kabel dan port.
+      </label>
+
+      <label>
+        <input type="checkbox">
+        Saya mengikuti langkah kerja dengan tertib.
+      </label>
+
+      <label>
+        <input type="checkbox">
+        Saya mencatat hasil pengamatan.
+      </label>
+
+    </div>
+
+    <div class="meta">
+      <span>Progres checklist</span>
+      <b id="progressText">0 dari 6 selesai</b>
+    </div>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REFLEKSI -->
+<section class="content alt">
+  <div class="container">
+
+    <div class="heading">
+      <span class="kicker">REFLEKSI</span>
+      <h2>Catatan hasil praktik</h2>
+      <p>
+        Tuliskan hal yang dipelajari, kendala yang ditemukan,
+        atau pertanyaan untuk didiskusikan bersama guru.
+      </p>
+    </div>
+
+    <label for="note">
+      <b style="font-size:12px;color:#12345a">Catatan saya</b>
+    </label>
+
+    <textarea id="note"
+      placeholder="Contoh: Hari ini saya belajar mengenali fungsi switch dan kabel UTP..."></textarea>
+
+    <button class="btn primary" id="save">
+      Simpan catatan di perangkat ini
+    </button>
+
+    <span class="saved" id="saved"></span>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <b>JARKOM EDU · Media Pembelajaran Jaringan Komputer</b>
+    <span>SMK Negeri 5 Semarang · Kelas X</span>
+  </div>
+</footer>
+
+<script>
+
+/* MENU NAVIGASI */
+const toggle = document.getElementById('toggle');
+const links = document.getElementById('links');
+
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? '×' : '☰';
+});
+
+/* DATA LANGKAH PRAKTIK */
+const data = [
+
+[
+'Persiapan alat dan area kerja',
+'<p>Pastikan meja kerja rapi dan semua alat tersedia. Periksa kondisi kabel dan perangkat sebelum digunakan.</p><ul><li>Siapkan komputer atau laptop dan kabel jaringan.</li><li>Pastikan perangkat tidak rusak dan area kerja aman.</li><li>Ikuti pembagian kelompok serta instruksi guru.</li></ul>'
+],
+
+[
+'Mengenali perangkat dan port',
+'<p>Amati perangkat yang akan digunakan. Kenali port Ethernet (LAN) pada komputer dan port yang tersedia pada switch atau router.</p><ul><li>Identifikasi port jaringan pada komputer.</li><li>Amati indikator lampu pada perangkat jaringan.</li><li>Tanyakan kepada guru jika belum yakin dengan fungsi port.</li></ul>'
+],
+
+[
+'Menghubungkan perangkat',
+'<p>Dengan arahan guru, hubungkan komputer ke perangkat jaringan menggunakan kabel yang sesuai.</p><ul><li>Pastikan konektor kabel terpasang dengan benar.</li><li>Jangan menarik kabel secara paksa.</li><li>Perhatikan indikator koneksi pada perangkat.</li></ul>'
+],
+
+[
+'Memeriksa koneksi',
+'<p>Periksa status koneksi melalui pengaturan jaringan. Jika diarahkan guru, gunakan perintah pemeriksaan seperti <code>ipconfig</code> atau <code>ping</code>.</p><ul><li>Amati apakah adaptor jaringan terdeteksi.</li><li>Catat informasi alamat IP yang ditampilkan.</li><li>Lakukan pengujian hanya pada jaringan latihan yang diizinkan.</li></ul>'
+],
+
+[
+'Mencatat hasil praktik',
+'<p>Catat perangkat yang digunakan, hasil pengamatan, dan kendala selama kegiatan.</p><ul><li>Tuliskan apakah koneksi berhasil atau belum.</li><li>Catat pesan kesalahan jika muncul.</li><li>Rapikan alat dan kembalikan sesuai arahan guru.</li></ul>'
+]
+
+];
+
+let current = 0;
+
+const buttons = [...document.querySelectorAll('.stepbtn')];
+
+function showStep(i) {
+
+  current = i;
+
+  document.getElementById('count').textContent =
+    `LANGKAH ${String(i+1).padStart(2,'0')} DARI 05`;
+
+  document.getElementById('title').textContent = data[i][0];
+
+  document.getElementById('desc').innerHTML = data[i][1];
+
+  buttons.forEach((button, index) => {
+    button.classList.toggle('active', index === i);
+  });
+
+  document.getElementById('prev').disabled = i === 0;
+
+  document.getElementById('next').textContent =
+    i === 4 ? 'Kembali ke awal ↺' : 'Langkah berikutnya →';
+}
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    showStep(Number(button.dataset.i));
+  });
+});
+
+document.getElementById('prev').addEventListener('click', () => {
+  showStep(Math.max(0, current - 1));
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  showStep(current === 4 ? 0 : current + 1);
+});
+
+/* CHECKLIST PROGRES */
+const checks = [...document.querySelectorAll('#checks input')];
+
+function updateProgress() {
+
+  const done = checks.filter(c => c.checked).length;
+
+  document.getElementById('progressText').textContent =
+    `${done} dari ${checks.length} selesai`;
+
+  document.getElementById('bar').style.width =
+    `${done / checks.length * 100}%`;
+}
+
+checks.forEach(check => {
+  check.addEventListener('change', updateProgress);
+});
+
+/* SIMPAN CATATAN LOKAL */
+const note = document.getElementById('note');
+
+try {
+  note.value = localStorage.getItem('jarkomPraktikNote') || '';
+} catch (e) {}
+
+document.getElementById('save').addEventListener('click', () => {
+
+  try {
+
+    localStorage.setItem('jarkomPraktikNote', note.value);
+
+    document.getElementById('saved').textContent =
+      'Catatan tersimpan di browser ini.';
+
+  } catch (e) {
+
+    document.getElementById('saved').textContent =
+      'Penyimpanan tidak tersedia. Salin catatan agar tidak hilang.';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
