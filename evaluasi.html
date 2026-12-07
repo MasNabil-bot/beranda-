@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Jarkom | JARKOM EDU</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+header {
+    background: #101b3d;
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #f4c95d;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover, nav a.active {
+    color: #f4c95d;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b3d, #293e75);
+    color: white;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.hero span {
+    color: #f4c95d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #dbe4ff;
+    max-width: 650px;
+    margin: auto;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.info-card, .quiz-card, .result-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0000000b;
+    margin-bottom: 22px;
+}
+
+.info-card h2 {
+    color: #101b3d;
+    margin-bottom: 10px;
+}
+
+.info-card ul {
+    padding-left: 22px;
+    color: #64748b;
+}
+
+.progress-area {
+    margin: 20px 0;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #f4c95d;
+    height: 100%;
+    width: 0%;
+    transition: .3s;
+}
+
+.question {
+    font-size: 18px;
+    font-weight: bold;
+    color: #101b3d;
+    margin-bottom: 18px;
+}
+
+.option {
+    display: block;
+    border: 1px solid #dbe2ed;
+    padding: 12px 15px;
+    border-radius: 9px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover {
+    background: #f1f5ff;
+    border-color: #293e75;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: #101b3d;
+}
+
+.option:has(input:checked) {
+    background: #fff8df;
+    border-color: #e5b83e;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #101b3d;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #293e75;
+}
+
+.btn-secondary {
+    background: #f4c95d;
+    color: #101b3d;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.result-card {
+    text-align: center;
+    display: none;
+}
+
+.score {
+    font-size: 55px;
+    color: #101b3d;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.result-card h2 {
+    color: #101b3d;
+}
+
+.review {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.review-item {
+    padding: 14px;
+    border-radius: 9px;
+    background: #f4f6fb;
+    margin: 12px 0;
+}
+
+.correct {
+    border-left: 4px solid #16a34a;
+}
+
+.incorrect {
+    border-left: 4px solid #dc2626;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    background: #101b3d;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 13px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101b3d;
+        flex-direction: column;
+        padding: 20px 7%;
+        gap: 17px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="assets/images/logo-smkn5-semarang.jpg" alt="Logo Sekolah">
+        JARKOM EDU
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="index.html">Beranda</a>
+        <a href="praktik.html">Praktik Jarkom</a>
+        <a href="materi.html">Materi Jarkom</a>
+        <a href="evaluasi.html" class="active">Evaluasi Jarkom</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <span>UJI PEMAHAMAN</span>
+    <h1>Evaluasi Jaringan Komputer</h1>
+    <p>
+        Uji pemahamanmu mengenai dasar-dasar jaringan komputer
+        melalui soal pilihan ganda berikut.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="info-card" id="intro">
+        <h2>Petunjuk Evaluasi</h2>
+        <p>Kerjakan soal berikut dengan teliti dan pilih satu jawaban yang paling tepat.</p>
+        <ul>
+            <li>Jumlah soal: 10 pilihan ganda.</li>
+            <li>Setiap soal memiliki satu jawaban benar.</li>
+            <li>Setiap jawaban benar mendapatkan nilai 10.</li>
+            <li>Nilai maksimal adalah 100.</li>
+            <li>Pastikan semua soal sudah dijawab sebelum mengakhiri evaluasi.</li>
+        </ul>
+        <br>
+        <button class="btn-primary" onclick="startQuiz()">Mulai Evaluasi</button>
+    </section>
+
+    <section id="quizArea" class="hidden">
+
+        <div class="progress-area">
+            <div class="progress-text">
+                <span>Progres Pengerjaan</span>
+                <span id="progressText">0/10 soal</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div id="questionNumber" style="color:#64748b;font-weight:bold;margin-bottom:8px;"></div>
+            <div class="question" id="questionText"></div>
+            <div id="options"></div>
+
+            <div class="button-row">
+                <button class="btn-primary" id="prevBtn" onclick="previousQuestion()">← Sebelumnya</button>
+                <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="result-card" id="resultArea">
+        <h2>Evaluasi Selesai!</h2>
+        <p>Berikut hasil pengerjaan evaluasimu.</p>
+        <div class="score" id="scoreValue">0</div>
+        <h3 id="resultMessage"></h3>
+        <p id="correctCount"></p>
+
+        <div class="review" id="reviewArea">
+            <h3>Pembahasan Jawaban</h3>
+            <div id="reviewList"></div>
+        </div>
+
+        <br>
+        <button class="btn-secondary" onclick="restartQuiz()">Ulangi Evaluasi</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 JARKOM EDU | Media Pembelajaran Jaringan Komputer</p>
+    <p>SMK Negeri 5 Semarang</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+const questions = [
+    {
+        question: "Apa yang dimaksud dengan jaringan komputer?",
+        options: [
+            "Kumpulan aplikasi dalam komputer",
+            "Hubungan dua atau lebih perangkat untuk berbagi data",
+            "Perangkat untuk mencetak dokumen",
+            "Sistem operasi komputer"
+        ],
+        answer: 1,
+        explanation: "Jaringan komputer menghubungkan perangkat agar dapat bertukar data dan berbagi sumber daya."
+    },
+    {
+        question: "Jaringan komputer yang mencakup area kecil seperti laboratorium sekolah disebut...",
+        options: ["WAN", "MAN", "LAN", "PAN"],
+        answer: 2,
+        explanation: "LAN (Local Area Network) digunakan pada area terbatas seperti rumah, kantor, dan laboratorium."
+    },
+    {
+        question: "Topologi yang menggunakan satu perangkat pusat untuk menghubungkan komputer disebut...",
+        options: ["Bus", "Ring", "Mesh", "Star"],
+        answer: 3,
+        explanation: "Topologi Star menghubungkan setiap perangkat ke satu perangkat pusat seperti switch."
+    },
+    {
+        question: "Perangkat yang berfungsi menghubungkan beberapa perangkat dalam satu jaringan LAN adalah...",
+        options: ["Switch", "Printer", "Scanner", "Speaker"],
+        answer: 0,
+        explanation: "Switch menghubungkan beberapa perangkat dalam jaringan lokal dan meneruskan data ke tujuan."
+    },
+    {
+        question: "Kabel yang umum digunakan untuk membangun jaringan LAN adalah...",
+        options: ["Kabel HDMI", "Kabel UTP", "Kabel listrik", "Kabel USB"],
+        answer: 1,
+        explanation: "Kabel UTP banyak digunakan sebagai media transmisi pada jaringan Ethernet."
+    },
+    {
+        question: "Kepanjangan dari IP Address adalah...",
+        options: [
+            "Internet Protocol Address",
+            "Internal Program Address",
+            "Internet Personal Access",
+            "Integrated Protocol Access"
+        ],
+        answer: 0,
+        explanation: "IP Address adalah alamat Internet Protocol yang digunakan untuk mengidentifikasi perangkat dalam jaringan IP."
+    },
+    {
+        question: "Perangkat yang berfungsi menghubungkan jaringan yang berbeda adalah...",
+        options: ["Mouse", "Keyboard", "Router", "Monitor"],
+        answer: 2,
+        explanation: "Router meneruskan paket data antarjaringan berdasarkan informasi alamat IP."
+    },
+    {
+        question: "Jaringan yang memiliki jangkauan sangat luas hingga antarnegara disebut...",
+        options: ["PAN", "LAN", "MAN", "WAN"],
+        answer: 3,
+        explanation: "WAN (Wide Area Network) mencakup wilayah geografis yang luas."
+    },
+    {
+        question: "Berikut ini yang termasuk media transmisi nirkabel adalah...",
+        options: ["Kabel UTP", "Fiber Optik", "Wi-Fi", "Kabel Coaxial"],
+        answer: 2,
+        explanation: "Wi-Fi menggunakan gelombang radio untuk mengirimkan data tanpa kabel."
+    },
+    {
+        question: "Perintah pada Windows untuk memeriksa konfigurasi IP Address adalah...",
+        options: ["mkdir", "ipconfig", "format", "shutdown"],
+        answer: 1,
+        explanation: "Perintah ipconfig menampilkan informasi konfigurasi jaringan pada Windows."
+    }
+];
+
+let currentQuestion = 0;
+let answers = Array(questions.length).fill(null);
+
+function startQuiz() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("quizArea").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "SOAL " + (currentQuestion + 1) + " DARI " + questions.length;
+
+    document.getElementById("questionText").textContent = q.question;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+        radio.checked = answers[currentQuestion] === index;
+
+        radio.addEventListener("change", () => {
+            answers[currentQuestion] = index;
+            updateProgress();
+        });
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(option));
+        options.appendChild(label);
+    });
+
+    document.getElementById("prevBtn").disabled = currentQuestion === 0;
+    document.getElementById("prevBtn").style.opacity =
+        currentQuestion === 0 ? ".4" : "1";
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    if (currentQuestion === questions.length - 1) {
+        nextBtn.textContent = "Selesaikan Evaluasi";
+        nextBtn.className = "btn-secondary";
+    } else {
+        nextBtn.textContent = "Selanjutnya →";
+        nextBtn.className = "btn-primary";
+    }
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const answered = answers.filter(answer => answer !== null).length;
+
+    document.getElementById("progressText").textContent =
+        answered + "/" + questions.length + " soal";
+
+    document.getElementById("progressFill").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+}
+
+function nextQuestion() {
+    if (answers[currentQuestion] === null) {
+        alert("Silakan pilih jawaban terlebih dahulu!");
+        return;
+    }
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        const unanswered = answers.filter(answer => answer === null).length;
+
+        if (unanswered > 0) {
+            alert("Masih ada soal yang belum dijawab!");
+            return;
+        }
+
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    let correct = 0;
+
+    questions.forEach((q, index) => {
+        if (answers[index] === q.answer) {
+            correct++;
+        }
+    });
+
+    const score = correct * 10;
+
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("resultArea").style.display = "block";
+
+    document.getElementById("scoreValue").textContent = score;
+    document.getElementById("correctCount").textContent =
+        correct + " jawaban benar dari " + questions.length + " soal.";
+
+    let message = "";
+
+    if (score >= 90) {
+        message = "Sangat Baik! Pertahankan prestasimu.";
+    } else if (score >= 75) {
+        message = "Bagus! Kamu sudah memahami sebagian besar materi.";
+    } else if (score >= 60) {
+        message = "Cukup baik. Pelajari kembali materi yang belum dikuasai.";
+    } else {
+        message = "Tetap semangat! Pelajari kembali materi dan coba lagi.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    const reviewList = document.getElementById("reviewList");
+    reviewList.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const isCorrect = answers[index] === q.answer;
+        const item = document.createElement("div");
+
+        item.className = "review-item " +
+            (isCorrect ? "correct" : "incorrect");
+
+        const title = document.createElement("strong");
+        title.textContent = (index + 1) + ". " + q.question;
+
+        const userAnswer = document.createElement("p");
+        userAnswer.textContent =
+            "Jawabanmu: " + q.options[answers[index]];
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.textContent =
+            "Jawaban benar: " + q.options[q.answer];
+
+        const explanation = document.createElement("p");
+        explanation.textContent = "Pembahasan: " + q.explanation;
+
+        item.append(title, userAnswer, correctAnswer, explanation);
+        reviewList.appendChild(item);
+    });
+
+    document.getElementById("resultArea").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    answers = Array(questions.length).fill(null);
+
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("intro").classList.remove("hidden");
+    document.getElementById("quizArea").classList.add("hidden");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
