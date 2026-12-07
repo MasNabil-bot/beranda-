@@ -1,1 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JARKOM EDU - Media Pembelajaran Jaringan Komputer Kelas X SMK Negeri 5 Semarang.">
+  <title>JARKOM EDU | SMK Negeri 5 Semarang</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
+:root {
+  --navy: #12345a;
+  --navy-dark: #0b2440;
+  --blue: #245b8f;
+  --ink: #172b40;
+  --muted: #64748b;
+  --pale: #eef3f8;
+  --line: #dce5ee;
+  --white: #ffffff;
+  --shadow: 0 16px 40px rgba(15, 43, 72, .09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: 'DM Sans', sans-serif; line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+.nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.brand-logo { width: 52px; height: 52px; object-fit: contain; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font: 800 17px 'Manrope', sans-serif; letter-spacing: .04em; color: var(--navy); }
+.brand-text small { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.main-nav { display: flex; align-items: center; gap: 7px; }
+.main-nav a { padding: 10px 13px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #506174; transition: .2s; }
+.main-nav a:hover, .main-nav a.active { background: var(--pale); color: var(--navy); }
+.menu-toggle { display: none; border: 1px solid var(--line); background: white; color: var(--navy); border-radius: 8px; padding: 8px 12px; font-size: 20px; }
+.hero { overflow: hidden; background: linear-gradient(115deg, #f3f7fb 0%, #fff 62%); padding: 76px 0 72px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 54px; }
+.eyebrow, .section-kicker { display: inline-block; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+.hero h1 { max-width: 650px; margin: 16px 0 18px; font: 800 clamp(36px, 5vw, 56px)/1.13 'Manrope', sans-serif; letter-spacing: -.04em; color: var(--navy-dark); }
+.hero h1 span { color: var(--blue); }
+.hero-description { max-width: 610px; color: #596b7d; font-size: 15px; line-height: 1.85; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 19px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: .2s; }
+.button-primary { color: white; background: var(--navy); box-shadow: 0 8px 20px rgba(18,52,90,.18); }
+.button-primary:hover { background: #1b4a78; transform: translateY(-2px); }
+.button-secondary { color: var(--navy); border: 1px solid #cbd8e5; background: white; }
+.button-secondary:hover { background: var(--pale); }
+.hero-note { margin-top: 20px; color: #8291a1; font-size: 11px; }
+.hero-visual { min-height: 355px; padding: 22px; border-radius: 18px; color: white; background: linear-gradient(145deg, #12345a, #0b2440); box-shadow: 0 22px 50px rgba(11,36,64,.2); position: relative; overflow: hidden; }
+.hero-visual:after { content: ''; position: absolute; width: 250px; height: 250px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; right: -100px; bottom: -130px; box-shadow: 0 0 0 30px rgba(255,255,255,.025), 0 0 0 60px rgba(255,255,255,.02); }
+.visual-topline { color: #c6d8e9; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7ac7a0; margin-right: 7px; }
+.network-art { height: 250px; position: relative; margin-top: 12px; }
+.network-center { position: absolute; width: 130px; height: 92px; border: 1px solid rgba(255,255,255,.45); border-radius: 14px; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255,255,255,.1); z-index: 2; }
+.network-center span { font-size: 9px; letter-spacing: .15em; color: #b7cde1; }
+.network-center strong { font: 800 17px 'Manrope', sans-serif; }
+.node { position: absolute; width: 84px; height: 65px; border-radius: 11px; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+.node span { font-size: 20px; line-height: 1.2; color: #d9e9f7; }
+.node small { font-size: 9px; color: #c2d5e7; }
+.node-one { top: 12px; left: 12%; }.node-two { top: 12px; right: 12%; }.node-three { bottom: 8px; left: 12%; }.node-four { bottom: 8px; right: 12%; }
+.link { position: absolute; left: 50%; top: 50%; height: 1px; width: 34%; background: rgba(160,198,230,.7); transform-origin: left; }
+.link-one { transform: rotate( -145deg); }.link-two { transform: rotate(-35deg); }.link-three { transform: rotate(145deg); }.link-four { transform: rotate(35deg); }
+.visual-caption { display: flex; justify-content: space-between; color: #b8cce0; font-size: 10px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 13px; }
+.intro-section { padding: 65px 0; }
+.intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+h2 { font: 800 clamp(25px, 3vw, 34px)/1.25 'Manrope', sans-serif; color: var(--navy-dark); margin: 10px 0; letter-spacing: -.025em; }
+.intro-grid p { color: var(--muted); font-size: 14px; line-height: 1.9; margin: 0; }
+.features-section { padding: 68px 0 76px; background: #f4f7fa; }
+.section-heading { text-align: center; max-width: 650px; margin: 0 auto 35px; }
+.section-heading p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature-card { min-height: 245px; position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 25px; background: white; border: 1px solid #e2e9f0; border-radius: 12px; transition: .22s; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c6d6e5; }
+.feature-number { position: absolute; right: 22px; top: 20px; color: #b7c5d2; font: 700 12px 'Manrope', sans-serif; }
+.feature-icon { width: 43px; height: 43px; display: grid; place-items: center; color: white; background: var(--navy); border-radius: 10px; font-size: 23px; }
+.feature-card h3 { font: 800 17px 'Manrope', sans-serif; margin: 18px 0 6px; color: var(--navy); }
+.feature-card p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0 0 16px; }
+.card-link { margin-top: auto; color: var(--blue); font-size: 12px; font-weight: 800; }
+.card-link b { margin-left: 7px; }
+.learning-note { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 17px 20px; border: 1px solid #dce6ef; border-radius: 10px; background: #edf3f8; }
+.note-mark { flex: 0 0 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-weight: 800; font-size: 13px; }
+.learning-note strong { color: var(--navy); font-size: 12px; }.learning-note p { color: #607286; font-size: 12px; margin: 3px 0 0; }
+.school-section { padding: 55px 0; }
+.school-card { display: flex; align-items: center; gap: 22px; padding: 25px 30px; border: 1px solid var(--line); border-radius: 13px; }
+.school-logo { width: 78px; height: 78px; object-fit: contain; }
+.school-card h2 { font-size: 22px; margin: 5px 0; }.school-card p { color: var(--muted); font-size: 13px; margin: 0; }
+.site-footer { color: #d6e1ec; background: var(--navy-dark); padding: 25px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-inner strong { font: 800 14px 'Manrope', sans-serif; letter-spacing: .06em; }.footer-inner p { color: #aebfd0; font-size: 11px; margin: 4px 0 0; }
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }.hero { padding: 55px 0; }.hero-visual { max-width: 560px; width: 100%; margin: auto; }
+  .intro-grid { grid-template-columns: 1fr; gap: 15px; }.feature-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .container { width: min(100% - 30px, 1140px); }.nav-wrap { min-height: 72px; }.brand-logo { width: 44px; height: 44px; }.brand-text strong { font-size: 15px; }
+  .menu-toggle { display: block; }.main-nav { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 12px 15px 16px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; box-shadow: 0 12px 20px rgba(0,0,0,.06); }
+  .main-nav.open { display: flex; }.main-nav a { padding: 12px; }.hero h1 { font-size: 36px; }.hero-visual { min-height: 325px; padding: 17px; }.network-art { transform: scale(.92); margin-left: -10px; margin-right: -10px; }
+  .feature-grid { grid-template-columns: 1fr; }.feature-card { min-height: 210px; }.school-card { padding: 20px; gap: 15px; }.school-logo { width: 62px; height: 62px; }.school-card h2 { font-size: 18px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="JARKOM EDU beranda">
+        <img src="assets/images/logo-smkn5-semarang.jpg" alt="Logo SMK Negeri 5 Semarang" class="brand-logo">
+        <span class="brand-text"><strong>JARKOM EDU</strong><small>SMK Negeri 5 Semarang</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a class="active" href="index.html">Beranda</a>
+        <a href="praktik.html">Praktik Jarkom</a>
+        <a href="materi.html">Materi Jarkom</a>
+        <a href="evaluasi.html">Evaluasi Jarkom</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">MEDIA PEMBELAJARAN • KELAS X</span>
+          <h1>Kenali Jaringan Komputer, <span>Bangun Keterampilan Digital.</span></h1>
+          <p class="hero-description">
+            Selamat datang di JARKOM EDU, media pembelajaran Jaringan Komputer
+            untuk peserta didik kelas X SMK Negeri 5 Semarang. Pelajari konsep,
+            kenali perangkat, lakukan praktik, dan ukur pemahaman melalui evaluasi.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="materi.html">Mulai Belajar <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#fitur">Jelajahi Menu</a>
+          </div>
+          <p class="hero-note">Belajar bertahap • Praktik terarah • Evaluasi mandiri</p>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-topline"><span class="status-dot"></span> RUANG BELAJAR JARKOM</div>
+          <div class="network-art" aria-label="Ilustrasi sederhana jaringan komputer">
+            <div class="network-center"><span>NETWORK</span><strong>JARKOM</strong></div>
+            <div class="node node-one"><span>▣</span><small>Komputer</small></div>
+            <div class="node node-two"><span>⌁</span><small>Router</small></div>
+            <div class="node node-three"><span>▤</span><small>Server</small></div>
+            <div class="node node-four"><span>▣</span><small>Komputer</small></div>
+            <i class="link link-one"></i><i class="link link-two"></i>
+            <i class="link link-three"></i><i class="link link-four"></i>
+          </div>
+          <div class="visual-caption"><span>01</span><span>Memahami dasar jaringan komputer</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <div class="container intro-grid">
+        <div>
+          <span class="section-kicker">TENTANG MEDIA PEMBELAJARAN</span>
+          <h2>Belajar Jarkom jadi lebih terarah.</h2>
+        </div>
+        <p>
+          JARKOM EDU dirancang sebagai ruang belajar digital yang menggabungkan
+          materi, kegiatan praktik, dan evaluasi dalam satu tempat. Gunakan menu
+          yang tersedia untuk mengikuti proses belajar sesuai kebutuhan.
+        </p>
+      </div>
+    </section>
+
+    <section class="features-section" id="fitur">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">MENU PEMBELAJARAN</span>
+          <h2>Empat bagian utama untuk belajar</h2>
+          <p>Pilih bagian yang ingin kamu pelajari atau kerjakan.</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card" href="praktik.html">
+            <span class="feature-number">01</span>
+            <span class="feature-icon" aria-hidden="true">⌁</span>
+            <h3>Praktik Jarkom</h3>
+            <p>Ikuti panduan kegiatan praktik dan latihan dasar jaringan komputer.</p>
+            <span class="card-link">Buka praktik <b>→</b></span>
+          </a>
+          <a class="feature-card" href="materi.html">
+            <span class="feature-number">02</span>
+            <span class="feature-icon" aria-hidden="true">▤</span>
+            <h3>Materi Jarkom</h3>
+            <p>Pelajari konsep, istilah, perangkat, dan dasar jaringan komputer.</p>
+            <span class="card-link">Buka materi <b>→</b></span>
+          </a>
+          <a class="feature-card" href="evaluasi.html">
+            <span class="feature-number">03</span>
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3>Evaluasi Jarkom</h3>
+            <p>Uji pemahaman melalui latihan soal dan evaluasi pembelajaran.</p>
+            <span class="card-link">Mulai evaluasi <b>→</b></span>
+          </a>
+        </div>
+        <div class="learning-note">
+          <div class="note-mark">i</div>
+          <div><strong>Petunjuk belajar</strong><p>Disarankan mempelajari materi terlebih dahulu sebelum mengerjakan praktik dan evaluasi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="school-section">
+      <div class="container school-card">
+        <img src="assets/images/logo-smkn5-semarang.jpg" alt="Logo SMK Negeri 5 Semarang" class="school-logo">
+        <div>
+          <span class="section-kicker">IDENTITAS SEKOLAH</span>
+          <h2>SMK Negeri 5 Semarang</h2>
+          <p>Media Pembelajaran Jaringan Komputer untuk Kelas X.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>JARKOM EDU</strong><p>Media Pembelajaran Jaringan Komputer</p></div>
+      <p>SMK Negeri 5 Semarang · Kelas X</p>
+    </div>
+  </footer>
+  <script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+
+  mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+
+</script>
+</body>
+</html>
