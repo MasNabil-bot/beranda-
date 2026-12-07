@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Jarkom | JARKOM EDU</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+header {
+    background: #101b3d;
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #f4c95d;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover, nav a.active {
+    color: #f4c95d;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b3d, #293e75);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.hero span {
+    color: #f4c95d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #dbe4ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    color: #101b3d;
+    font-size: 27px;
+}
+
+.section-title p {
+    color: #64748b;
+}
+
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0000000b;
+    margin-bottom: 35px;
+}
+
+.material-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.material-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 12px #00000008;
+    transition: .3s;
+}
+
+.material-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000012;
+}
+
+.material-card .number {
+    background: #101b3d;
+    color: #f4c95d;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.material-card h3 {
+    color: #101b3d;
+    margin-bottom: 10px;
+}
+
+.material-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.material-card ul {
+    padding-left: 20px;
+    margin-top: 10px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.material-card li {
+    margin-bottom: 5px;
+}
+
+.highlight {
+    background: #fff8df;
+    border-left: 5px solid #f4c95d;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.highlight strong {
+    color: #101b3d;
+}
+
+.summary {
+    background: #101b3d;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 35px;
+}
+
+.summary h2 {
+    color: #f4c95d;
+    margin-bottom: 12px;
+}
+
+.summary ul {
+    padding-left: 22px;
+}
+
+.quiz-link {
+    display: inline-block;
+    background: #f4c95d;
+    color: #101b3d;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.quiz-link:hover {
+    background: white;
+}
+
+footer {
+    background: #101b3d;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 13px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #101b3d;
+        flex-direction: column;
+        padding: 20px 7%;
+        gap: 17px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .material-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="assets/images/logo-smkn5-semarang.jpg" alt="Logo Sekolah">
+        JARKOM EDU
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="index.html">Beranda</a>
+        <a href="praktik.html">Praktik Jarkom</a>
+        <a href="materi.html" class="active">Materi Jarkom</a>
+        <a href="evaluasi.html">Evaluasi Jarkom</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <span>BAHAN PEMBELAJARAN</span>
+    <h1>Materi Jaringan Komputer</h1>
+    <p>
+        Pelajari dasar-dasar jaringan komputer melalui materi
+        yang disusun secara bertahap, sederhana, dan mudah dipahami.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="intro">
+        <div class="section-title">
+            <h2>Selamat Datang di Materi Jarkom</h2>
+        </div>
+        <p>
+            Jaringan komputer merupakan salah satu dasar penting dalam
+            bidang Teknologi Informasi. Melalui halaman ini, siswa akan
+            mempelajari konsep jaringan komputer, jenis-jenis jaringan,
+            topologi, perangkat, media transmisi, serta pengalamatan IP.
+        </p>
+        <div class="highlight">
+            <strong>Petunjuk belajar:</strong>
+            Pelajari materi secara berurutan, pahami setiap istilah,
+            dan perhatikan contoh penerapannya dalam kehidupan sehari-hari.
+        </div>
+    </section>
+
+    <div class="section-title">
+        <h2>Daftar Materi Pembelajaran</h2>
+        <p>Materi dasar jaringan komputer untuk kelas X SMK.</p>
+    </div>
+
+    <section class="material-list">
+
+        <article class="material-card">
+            <div class="number">01</div>
+            <h3>Pengertian Jaringan Komputer</h3>
+            <p>
+                Jaringan komputer adalah hubungan antara dua atau lebih
+                perangkat komputer yang saling terhubung untuk bertukar
+                data dan berbagi sumber daya.
+            </p>
+            <ul>
+                <li>Pengertian jaringan komputer</li>
+                <li>Tujuan dan manfaat jaringan</li>
+                <li>Contoh jaringan dalam kehidupan sehari-hari</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">02</div>
+            <h3>Jenis-Jenis Jaringan Komputer</h3>
+            <p>
+                Jaringan komputer dapat dibedakan berdasarkan jangkauan
+                wilayah dan kebutuhan penggunaannya.
+            </p>
+            <ul>
+                <li>PAN (Personal Area Network)</li>
+                <li>LAN (Local Area Network)</li>
+                <li>MAN (Metropolitan Area Network)</li>
+                <li>WAN (Wide Area Network)</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">03</div>
+            <h3>Topologi Jaringan</h3>
+            <p>
+                Topologi jaringan merupakan pola atau tata letak hubungan
+                antarperangkat dalam sebuah jaringan komputer.
+            </p>
+            <ul>
+                <li>Topologi Bus</li>
+                <li>Topologi Star</li>
+                <li>Topologi Ring</li>
+                <li>Topologi Mesh</li>
+                <li>Topologi Tree</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">04</div>
+            <h3>Perangkat Jaringan Komputer</h3>
+            <p>
+                Perangkat jaringan berfungsi membantu menghubungkan,
+                mengatur, dan mengirimkan data antarperangkat.
+            </p>
+            <ul>
+                <li>Router</li>
+                <li>Switch</li>
+                <li>Hub</li>
+                <li>Modem</li>
+                <li>Access Point</li>
+                <li>Network Interface Card (NIC)</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">05</div>
+            <h3>Media Transmisi Jaringan</h3>
+            <p>
+                Media transmisi merupakan sarana yang digunakan untuk
+                mengirimkan data dari satu perangkat ke perangkat lain.
+            </p>
+            <ul>
+                <li>Kabel UTP</li>
+                <li>Kabel Fiber Optik</li>
+                <li>Kabel Coaxial</li>
+                <li>Media nirkabel (Wireless)</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">06</div>
+            <h3>Dasar Pengalamatan IP</h3>
+            <p>
+                IP Address merupakan alamat numerik yang digunakan
+                untuk mengidentifikasi perangkat dalam jaringan.
+            </p>
+            <ul>
+                <li>Pengertian IP Address</li>
+                <li>IPv4 dan IPv6</li>
+                <li>IP Address statis dan dinamis</li>
+                <li>Subnet Mask dan Default Gateway</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">07</div>
+            <h3>Model Komunikasi Jaringan</h3>
+            <p>
+                Model komunikasi jaringan menjelaskan bagaimana data
+                dikirimkan dan diterima melalui jaringan komputer.
+            </p>
+            <ul>
+                <li>Model OSI</li>
+                <li>Model TCP/IP</li>
+                <li>Fungsi protokol jaringan</li>
+            </ul>
+        </article>
+
+        <article class="material-card">
+            <div class="number">08</div>
+            <h3>Keamanan Jaringan Dasar</h3>
+            <p>
+                Keamanan jaringan merupakan upaya melindungi perangkat,
+                data, dan informasi dari akses yang tidak diizinkan.
+            </p>
+            <ul>
+                <li>Penggunaan kata sandi yang kuat</li>
+                <li>Keamanan Wi-Fi</li>
+                <li>Firewall</li>
+                <li>Ancaman jaringan dasar</li>
+            </ul>
+        </article>
+
+    </section>
+
+    <section class="summary">
+        <h2>Rangkuman Pembelajaran</h2>
+        <p>
+            Setelah mempelajari materi ini, siswa diharapkan mampu:
+        </p>
+        <ul>
+            <li>Menjelaskan pengertian dan manfaat jaringan komputer.</li>
+            <li>Membedakan jenis-jenis jaringan komputer.</li>
+            <li>Mengenali berbagai bentuk topologi jaringan.</li>
+            <li>Mengidentifikasi perangkat dan media transmisi.</li>
+            <li>Memahami dasar pengalamatan IP.</li>
+            <li>Menjelaskan konsep dasar komunikasi dan keamanan jaringan.</li>
+        </ul>
+
+        <a href="evaluasi.html" class="quiz-link">
+            Lanjut ke Evaluasi →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 JARKOM EDU | Media Pembelajaran Jaringan Komputer</p>
+    <p>SMK Negeri 5 Semarang</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
